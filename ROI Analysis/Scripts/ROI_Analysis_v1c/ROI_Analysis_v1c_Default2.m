@@ -12,7 +12,7 @@ elseif strcmp(filesep,'/')
 end
 loadfunc = 'LoadRoisFromFile_v1a';
 imloadfunc = 'Im1LoadGeneric_v1c';
-anlzfunc = 'FitDistTool_v1a';
+anlzfunc = 'PlotRoiDistribution_v1b';
 
 m = 1;
 default{m,1}.entrytype = 'OutputName';

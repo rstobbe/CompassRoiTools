@@ -1,11 +1,11 @@
 %=========================================================
-% (v1a) 
+% (v1b) 
 %      
 %=========================================================
 
-function [SCRPTipt,ROIARR,err] = NoiseSdvThruDim_v1a(SCRPTipt,ROIARRipt)
+function [SCRPTipt,PLTDIST,err] = PlotRoiDistribution_v1b(SCRPTipt,FITDISTipt)
 
-Status2('busy','Roi Noise Through Dimension',2);
+Status2('busy','Plot Roi Distribution',2);
 Status2('done','',3);
 
 err.flag = 0;
@@ -14,7 +14,7 @@ err.msg = '';
 %---------------------------------------------
 % Return Panel Input
 %---------------------------------------------
-ROIARR.method = ROIARRipt.Func;
+PLTDIST.method = FITDISTipt.Func;
 
 Status2('done','',2);
 Status2('done','',3);

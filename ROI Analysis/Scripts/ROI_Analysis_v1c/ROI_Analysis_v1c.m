@@ -3,7 +3,7 @@
 %      
 %=========================================================
 
-function [SCRPTipt,SCRPTGBL,err] = ROI_Analysis_v1b(SCRPTipt,SCRPTGBL)
+function [SCRPTipt,SCRPTGBL,err] = ROI_Analysis_v1c(SCRPTipt,SCRPTGBL)
 
 Status('busy','ROI Analysis');
 Status2('done','',2);
@@ -85,15 +85,17 @@ end
 global FIGOBJS
 axnum = IMLOAD.axnum;
 tab = SCRPTGBL.RWSUI.tab;
+ROIANLZ.ExpDisp = PanelStruct2Text(ROIANLZ.PanelOutput);
 FIGOBJS.(tab).Info(axnum).String = ROIANLZ.ExpDisp;
-if isfield(FIGOBJS.(tab),'InfoTab')
-    FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTab(axnum);
-elseif isfield(FIGOBJS.(tab),'InfoTabL')
-    FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTabL;
-end
-FIGOBJS.(tab).UberTabGroup.SelectedTab = FIGOBJS.(tab).TopInfoTab;
+FIGOBJS.(tab).InfoL.String = ROIANLZ.ExpDisp;
+% if isfield(FIGOBJS.(tab),'InfoTab')
+%     FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTab(axnum);
+% elseif isfield(FIGOBJS.(tab),'InfoTabL')
+%     FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTabL;
+% end
+% FIGOBJS.(tab).UberTabGroup.SelectedTab = FIGOBJS.(tab).TopInfoTab;
 
-if strcmp(ROIANLZ.saveable,'no') || strcmp(ROIANLZ.saveable,'No')
+if strcmp(ROIANLZ.saveable,'no') || strcmp(ROIANLZ.saveable,'No') || ROIANLZ.saveable == 0
     SCRPTGBL.RWSUI.SaveGlobal = 'no';
     SCRPTGBL.RWSUI.SaveScriptOption = 'no';
     return
@@ -113,7 +115,7 @@ if auto == 0
     end
 end
 ROIANLZ.name = name;
-ROIANLZ.path = LOAD.Path{1};
+ROIANLZ.path = IMLOAD.IMG{1}.path;
 ROIANLZ.type = 'Analysis';   
 
 %---------------------------------------------
