@@ -9,7 +9,7 @@ if strcmp(filesep,'\')
     loadpath = [SCRPTPATHS.galileoloc,'ROI Editing\Underlying\Selectable Functions\ROI Loading\'];
 elseif strcmp(filesep,'/')
 end
-anlzfunc = 'CalcIRSNEI_ManipVOI_v1b';
+anlzfunc = 'CalcNoiseErrInterval_v1c';
 loadfunc = 'LoadRoisFromFile_v1a';
 
 m = 1;

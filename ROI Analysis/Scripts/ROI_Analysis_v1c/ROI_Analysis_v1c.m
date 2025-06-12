@@ -83,17 +83,19 @@ end
 % Panel Output
 %--------------------------------------------- 
 global FIGOBJS
-axnum = IMLOAD.axnum;
-tab = SCRPTGBL.RWSUI.tab;
-ROIANLZ.ExpDisp = PanelStruct2Text(ROIANLZ.PanelOutput);
-FIGOBJS.(tab).Info(axnum).String = ROIANLZ.ExpDisp;
-FIGOBJS.(tab).InfoL.String = ROIANLZ.ExpDisp;
-% if isfield(FIGOBJS.(tab),'InfoTab')
-%     FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTab(axnum);
-% elseif isfield(FIGOBJS.(tab),'InfoTabL')
-%     FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTabL;
-% end
-% FIGOBJS.(tab).UberTabGroup.SelectedTab = FIGOBJS.(tab).TopInfoTab;
+if isfield(IMLOAD,'axnum')
+    axnum = IMLOAD.axnum;
+    tab = SCRPTGBL.RWSUI.tab;
+    ROIANLZ.ExpDisp = PanelStruct2Text(ROIANLZ.PanelOutput);
+    FIGOBJS.(tab).Info(axnum).String = ROIANLZ.ExpDisp;
+    FIGOBJS.(tab).InfoL.String = ROIANLZ.ExpDisp;
+    % if isfield(FIGOBJS.(tab),'InfoTab')
+    %     FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTab(axnum);
+    % elseif isfield(FIGOBJS.(tab),'InfoTabL')
+    %     FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTabL;
+    % end
+    % FIGOBJS.(tab).UberTabGroup.SelectedTab = FIGOBJS.(tab).TopInfoTab;
+end
 
 if strcmp(ROIANLZ.saveable,'no') || strcmp(ROIANLZ.saveable,'No') || ROIANLZ.saveable == 0
     SCRPTGBL.RWSUI.SaveGlobal = 'no';
@@ -129,7 +131,9 @@ SCRPTGBL.RWSUI.SaveGlobalNames = name;
 SCRPTGBL.RWSUI.SaveScriptOption = 'yes';
 SCRPTGBL.RWSUI.SaveScriptPath = ROIANLZ.path;
 SCRPTGBL.RWSUI.SaveScriptName = name;
-SCRPTGBL.RWSUI.axnum = axnum;
+if isfield(IMLOAD,'axnum')
+    SCRPTGBL.RWSUI.axnum = axnum;
+end
 
 Status('done','');
 Status2('done','',2);

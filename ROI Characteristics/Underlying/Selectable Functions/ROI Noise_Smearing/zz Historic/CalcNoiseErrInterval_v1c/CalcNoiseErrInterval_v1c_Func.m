@@ -51,10 +51,10 @@ else
 end
 psdzf(b1:t1,b2:t2,b3:t3) = PSD.psd;
 %--
-% figure(1000); hold on;
-% plot(squeeze(psdzf(:,zf(2)/2+1,zf(3)/2+1)),'b');
-% plot(squeeze(psdzf(zf(2)/2+1,:,zf(3)/2+1)),'g');
-% plot(squeeze(psdzf(zf(2)/2+1,zf(3)/2+1,:)),'r');
+figure(1000); hold on;
+plot(squeeze(psdzf(:,zf(2)/2+1,zf(3)/2+1)),'b');
+plot(squeeze(psdzf(zf(2)/2+1,:,zf(3)/2+1)),'g');
+plot(squeeze(psdzf(zf(2)/2+1,zf(3)/2+1,:)),'r');
 %--
 
 %---------------------------------------------
@@ -76,6 +76,12 @@ elseif strcmp(ROI.drawroiorient,'Sagittal')
 elseif strcmp(ROI.drawroiorient,'Coronal')
     roimask = squeeze(permute(ROI.roimask,[2 3 1]));
 end
+%--
+figure(1001); hold on;
+plot(squeeze(roimask(:,zf(2)/2+1,zf(3)/2+1)),'b');
+plot(squeeze(roimask(zf(2)/2+1,:,zf(3)/2+1)),'g');
+plot(squeeze(roimask(zf(2)/2+1,zf(3)/2+1,:)),'r');
+%--
 
 %---------------------------------------------
 % Calculate CV

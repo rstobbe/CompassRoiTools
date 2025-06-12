@@ -82,7 +82,7 @@ elseif isfield(FIGOBJS.(tab),'InfoTabL')
     FIGOBJS.(tab).InfoL.String = ROIANLZ.ExpDisp;
     FIGOBJS.(tab).InfoTabGroup.SelectedTab = FIGOBJS.(tab).InfoTabL;
 end
-FIGOBJS.(tab).UberTabGroup.SelectedTab = FIGOBJS.(tab).TopInfoTab;
+% FIGOBJS.(tab).UberTabGroup.SelectedTab = FIGOBJS.(tab).TopInfoTab;
 
 if strcmp(ROIANLZ.saveable,'no') || strcmp(ROIANLZ.saveable,'No')
     SCRPTGBL.RWSUI.SaveGlobal = 'no';

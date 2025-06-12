@@ -42,7 +42,9 @@ for n = 1:numfiles
                 Status2('busy',['(Re) Load ',PanelLabel{n}],2);
                 load(file);
                 if exist('ROI')
+                    ROI.SetROIPath(path);
                     ROILDipt.([CallingLabel,'_Data']).([PanelLabel{n},'_Data']).ROI = ROI;
+                    SCRPTGBL.([CallingLabel,'_Data']).([PanelLabel{n},'_Data']).ROI = ROI;
                 end
                 ROILDipt.([CallingLabel,'_Data']).([PanelLabel{n},'_Data']).path = path;
                 ROILDipt.([CallingLabel,'_Data']).([PanelLabel{n},'_Data']).loc = file;
@@ -60,9 +62,11 @@ for n = 1:numfiles
     % Load Rois
     %--------------------------------------------
     ROILD.ROI(n) = Data.ROI;
-    Data = rmfield(Data,'ROI');
+%----------------------------------------------------
+    Data = rmfield(Data,'ROI');                           % delete?
     ROILD.RoiInfo(n) = Data;
     ROILD.Path{n} = ROILD.RoiInfo(n).path;
+%----------------------------------------------------
 end
 
 Status2('done','',2);

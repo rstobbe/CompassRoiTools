@@ -14,32 +14,33 @@ err.msg = '';
 % Get Input
 %---------------------------------------------
 ROI = INPUT.ROI;
-IMG = INPUT.IMG;
+if isfield(INPUT,'IMAGEANLZ')
+    RoiArr = ROI.GetROIDataArray(INPUT.IMAGEANLZ);
+else
+    RoiArr = INPUT.IMG.Im(logical(ROI.roimask));
+end
 clear INPUT
-
-%---------------------------------------------
-% Get Image
-%---------------------------------------------
-ROI_Arr = IMG.Im(logical(ROI.roimask));
 
 %---------------------------------------------
 % Remove Zeros
 %---------------------------------------------
-ROI_Arr2 = [];
-for i = 1:length(ROI_Arr)
-    if ROI_Arr(i) ~= 0
-        ROI_Arr2 = [ROI_Arr2 ROI_Arr(i)];       % want to estimate a Rician distribution which can't handle zeros.
+RoiArr2 = [];
+for i = 1:length(RoiArr)
+    if RoiArr(i) ~= 0
+        RoiArr2 = [RoiArr2 RoiArr(i)];       % want to estimate a Rician distribution which can't handle zeros.
     end
 end
-length(ROI_Arr2);
+length(RoiArr2);
 
 %---------------------------------------------
 % Fit ROI (absolute value)
 %---------------------------------------------
-dfittool(abs(ROI_Arr2));
+dfittool(abs(RoiArr2));
+
+FIT.Panel = [];
 
 FIT.ExpDisp = '';
-FIT.saveable = 'yes';
+FIT.saveable = 'no';
 FIT.label = '';
 FIT.name = 'FitDistTool';
 

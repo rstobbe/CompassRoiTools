@@ -71,6 +71,7 @@ for p = 1:NumImages
         end
         INPUT.IMAGEANLZ = IMAGEANLZ;
         ImageName = GetImageName(IMAGEANLZ);
+        ImagePath = GetImagePath(IMAGEANLZ);
     else
         INPUT.IMG = IMLOAD.IMG{p};
         [~,ImageName,~] = fileparts(IMLOAD.IMG{p}.name);
@@ -95,7 +96,7 @@ for p = 1:NumImages
         RoiNames{n} = ROIS(n).roiname;
     end
     clear INPUT;
-    if ~isempty(CALC.label) && logical(saveable) && logical(CALC.saveable)
+    if ~isempty(CALC.label)
         if m == 1
             T = table(ROIANLZ.(CALC.label{1}).','RowNames',RoiNames)
         elseif m == 2
@@ -103,7 +104,7 @@ for p = 1:NumImages
         elseif m == 3
             T = table(ROIANLZ.(CALC.label{1}).',ROIANLZ.(CALC.label{2}).',ROIANLZ.(CALC.label{3}).','RowNames',RoiNames,'VariableNames',{CALC.label{1},CALC.label{2},CALC.label{3}})
         end
-        writetable(T,[ImagePath,CALC.Name,'_',ImageName,'.xlsx'],'WriteRowNames',true);
+        writetable(T,[ImagePath,CALC.name,'_',ImageName,'.xlsx'],'WriteRowNames',true);
     end
 end
 
