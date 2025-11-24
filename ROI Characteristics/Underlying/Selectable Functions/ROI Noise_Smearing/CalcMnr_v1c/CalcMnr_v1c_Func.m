@@ -22,12 +22,8 @@ clear INPUT
 %---------------------------------------------
 % Image Info
 %---------------------------------------------
-% - Should have a test here. Only valid if image FoV >= Projdgn.fov  
-%--
-%pixdim = ROI.pixdim;
-%zf = (PROJdgn.fov./pixdim);
-zf = ROI.roiimsize;
-%--
+pixdim = ROI.pixdim;
+zf = (PROJdgn.fov./pixdim);
 
 %---------------------------------------------
 % ZeroFill PSD
@@ -61,20 +57,26 @@ plot(squeeze(psdzf(zf(2)/2+1,zf(3)/2+1,:)),'r');
 % Restore Image FoV (if needed)
 %---------------------------------------------
 sz = size(ROI.roimask);
-bot = (zf-sz)/2+1;
-top = bot+sz-1;
-roimask = zeros(zf);
-roimask(bot(1):top(1),bot(2):top(2),bot(3):top(3)) = ROI.roimask;
+if sz(1) < zf(1)
+    bot = (zf-sz)/2+1;
+    top = bot+sz-1;
+    roimask = zeros(zf);
+    roimask(bot(1):top(1),bot(2):top(2),bot(3):top(3)) = ROI.roimask;
+else
+    bot = (sz-zf)/2+1;
+    top = bot+zf-1;
+    roimask = ROI.roimask(bot(1):top(1),bot(2):top(2),bot(3):top(3));   
+end
 
 %---------------------------------------------
 % Rotate
 %---------------------------------------------
 if strcmp(ROI.drawroiorient,'Axial')
-    roimask = squeeze(permute(ROI.roimask,[2 1 3]));
+    roimask = squeeze(permute(roimask,[2 1 3]));
 elseif strcmp(ROI.drawroiorient,'Sagittal')
-    roimask = squeeze(permute(ROI.roimask,[3 2 1]));
+    roimask = squeeze(permute(roimask,[3 2 1]));
 elseif strcmp(ROI.drawroiorient,'Coronal')
-    roimask = squeeze(permute(ROI.roimask,[2 3 1]));
+    roimask = squeeze(permute(roimask,[2 3 1]));
 end
 %--
 figure(1001); hold on;
