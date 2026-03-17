@@ -49,9 +49,17 @@ psdzf(b1:t1,b2:t2,b3:t3) = PSD.psd;
 %--
 figure(1000); hold on;
 plot(squeeze(psdzf(:,zf(2)/2+1,zf(3)/2+1)),'b');
-plot(squeeze(psdzf(zf(2)/2+1,:,zf(3)/2+1)),'g');
+plot(squeeze(psdzf(zf(2)/2+3,:,zf(3)/2+1)),'g');
 plot(squeeze(psdzf(zf(2)/2+1,zf(3)/2+1,:)),'r');
 %--
+
+% - testing
+% load('E:\Trajectories\CalfSkin47\F80_V10_E1200_T12_N015_B2\_SimTesting\IMG_PsdAttempt.mat');
+% psdzf = abs(saveData.IMG.Im)/80;
+% psdzf = permute(psdzf,[2 1 3]);
+% plot(squeeze(psdzf(:,zf(2)/2+1,zf(3)/2+1)),'b');
+% plot(squeeze(psdzf(zf(2)/2+3,:,zf(3)/2+1)),'g');
+% plot(squeeze(psdzf(zf(2)/2+1,zf(3)/2+1,:)),'r');
 
 %---------------------------------------------
 % Restore Image FoV (if needed)

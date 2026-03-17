@@ -1,0 +1,104 @@
+%=========================================================
+% 
+%=========================================================
+
+function [NPICALC,err] = CalcMnr_v1d_Func(NPICALC,INPUT)
+
+Status2('busy','Calculate Measurment2Noise Ratio',2);
+Status2('done','',3);
+
+err.flag = 0;
+err.msg = '';
+
+%---------------------------------------------
+% Get Input
+%---------------------------------------------
+CVCALC = NPICALC.CVCALC;
+PSD = NPICALC.PSD;
+IMP = NPICALC.IMP;
+ROI = INPUT.ROI;
+clear INPUT
+
+%---------------------------------------------
+% Image Info
+%---------------------------------------------
+Psd = abs(PSD.Im);
+RoiMask = ROI.roimask;
+kmatvol = IMP.PROJdgn.elip*(IMP.PROJdgn.fov/IMP.PROJdgn.vox)^3;
+zf = size(Psd);
+
+%---------------------------------------------
+% Restore Image FoV (if needed)
+%---------------------------------------------
+sz = size(RoiMask);
+if sz(1) < zf(1)
+    bot = (zf-sz)/2+1;
+    top = bot+sz-1;
+    RoiMask = zeros(zf);
+    RoiMask(bot(1):top(1),bot(2):top(2),bot(3):top(3)) = RoiMask;
+else
+    bot = (sz-zf)/2+1;
+    top = bot+zf-1;
+    RoiMask = ROI.roimask(bot(1):top(1),bot(2):top(2),bot(3):top(3));   
+end
+
+%---------------------------------------------
+% Test
+%---------------------------------------------
+% figure(1000); hold on;
+% plot(squeeze(Psd(:,zf(2)/2+1,zf(3)/2+1)),'b');
+% plot(squeeze(Psd(zf(2)/2+1,:,zf(3)/2+1)),'g');
+% plot(squeeze(Psd(zf(2)/2+1,zf(3)/2+1,:)),'r');
+% figure(1001); hold on;
+% plot(squeeze(RoiMask(:,zf(2)/2+1,zf(3)/2+1)),'b');
+% plot(squeeze(RoiMask(zf(2)/2+1,:,zf(3)/2+1)),'g');
+% plot(squeeze(RoiMask(zf(2)/2+1,zf(3)/2+1,:)),'r');
+
+%---------------------------------------------
+% Calculate CV
+%---------------------------------------------
+func = str2func([NPICALC.cvcalcfunc,'_Func']);  
+INPUT.psd = Psd;
+INPUT.kmatvol = kmatvol;                          
+INPUT.roi = RoiMask;
+[CVCALC,err] = func(CVCALC,INPUT);
+if err.flag
+    return
+end
+clear INPUT;
+
+%---------------------------------------------
+% Calculate NPI
+%---------------------------------------------
+NPICALC.cv = CVCALC.cv;
+NPICALC.vinvox = zf(1)*zf(2)*zf(3)/kmatvol;                         % interp voxels in one real voxel.
+NPICALC.mroi = sum(RoiMask(:));
+NPICALC.nroi = NPICALC.mroi/NPICALC.vinvox;
+NPICALC.volume = ROI.roivol;                        % in cm^3
+NPICALC.siv = NPICALC.nroi/NPICALC.cv; 
+NPICALC.mnr = NPICALC.snr * sqrt(NPICALC.siv);
+
+NPICALC.return = NPICALC.mnr;
+NPICALC.label = {'MNR'};
+
+%---------------------------------------------
+% Panel Output
+%--------------------------------------------- 
+Panel(1,:) = {'',NPICALC.method,'Output'};
+Panel(2,:) = {'Volume (cm3)',NPICALC.volume,'Output'};
+Panel(3,:) = {'Number ''Voxels'' in Roi (From (1/2kmax)^3)',NPICALC.nroi,'Output'};
+Panel(4,:) = {'CorrelationVolume (Voxels)',NPICALC.cv,'Output'};
+Panel(5,:) = {'Effective Statistically Independent Voxels',NPICALC.siv,'Output'};
+Panel(6,:) = {'MNR',NPICALC.mnr,'Output'};
+PanelOutput = cell2struct(Panel,{'label','value','type'},2);
+NPICALC.Panel = Panel;
+NPICALC.PanelOutput = PanelOutput;
+NPICALC.ExpDisp = PanelStruct2Text(NPICALC.PanelOutput);
+
+%NPICALC.ExpDisp = ['(',ROI.roiname,')   ',NPICALC.label{1},':  +/-',num2str(NPICALC.npi95)];
+
+NPICALC.saveable = 'yes';
+NPICALC.name = 'Mnr';
+
+Status2('done','',2);
+Status2('done','',3);
